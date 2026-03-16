@@ -1,0 +1,96 @@
+project:
+  name: papermind
+  seed: 42
+training:
+  mode: reranker
+  output_dir: stage_runs\baseline\training_outputs
+  num_train_epochs: 1
+  learning_rate: 2.0e-05
+  per_device_train_batch_size: 1
+  per_device_eval_batch_size: 1
+  gradient_accumulation_steps: 8
+  logging_steps: 10
+  fp16: true
+  bf16: false
+corpus:
+  processed_path: stage_runs\baseline\data\papers_run_1000.jsonl
+retrieval:
+  top_k: 10
+  modes:
+  - bm25
+  - dense
+  - hybrid
+  - graph
+  - graph_hybrid
+  dense:
+    backend: sentence_transformer_faiss
+    encoder_name: sentence-transformers/all-MiniLM-L6-v2
+    index_path: stage_runs\baseline\indices\dense.index
+    metadata_path: stage_runs\baseline\indices\dense_meta.pkl
+    metric: cosine
+    batch_size: 64
+    device: auto
+    local_files_only: true
+  bm25:
+    index_path: stage_runs\baseline\indices\bm25.pkl
+  hybrid:
+    alpha: 0.5
+  graph:
+    graph_path: stage_runs\baseline\graphs\paper_graph.pkl
+    traversal_depth: 2
+    seed_k: 3
+  graph_hybrid:
+    graph_weight: 0.4
+    hybrid_weight: 0.6
+  reranker:
+    enabled: true
+    model_name: cross-encoder/ms-marco-MiniLM-L-6-v2
+    backend: trained_local
+    initial_k: 20
+    model_path: stage_runs\baseline\training_outputs\reranker_local.pkl
+reranker:
+  model_name: cross-encoder/ms-marco-MiniLM-L-6-v2
+  training_backend: local
+  train_path: stage_runs\baseline\data\reranker_train.jsonl
+  eval_path: stage_runs\baseline\data\reranker_eval.jsonl
+  data:
+    corpus_path: stage_runs\baseline\data\papers_run_1000.jsonl
+    queries_path: stage_runs\baseline\eval\reranker_queries_run_1000.jsonl
+    qrels_path: stage_runs\baseline\eval\reranker_qrels_run_1000.jsonl
+    negatives_per_query: 4
+    hard_negative_sources:
+    - bm25
+    - dense
+    - graph
+    bm25_index_path: stage_runs\baseline\indices\reranker_bm25.pkl
+generation:
+  base_model_name: Qwen/Qwen2.5-1.5B-Instruct
+  train_path: stage_runs\baseline\data\grounded_qa_train.jsonl
+  eval_path: stage_runs\baseline\data\grounded_qa_eval.jsonl
+  execution_mode: prepare_only
+  use_lora: true
+  use_qlora: true
+  trust_remote_code: false
+  device_map: auto
+  torch_dtype: float16
+  gradient_checkpointing: true
+  data:
+    corpus_path: stage_runs\baseline\data\papers_run_1000.jsonl
+    queries_path: eval/queries/generation_queries_run_1000.jsonl
+    max_context_papers: 3
+    builder_mode: weak_supervision
+    max_examples: 5000
+    max_compare_pairs: 500
+  qlora:
+    quant_type: nf4
+    use_double_quant: true
+    compute_dtype: float16
+  lora:
+    r: 16
+    alpha: 32
+    dropout: 0.1
+    target_modules:
+    - q_proj
+    - v_proj
+    - k_proj
+    - o_proj

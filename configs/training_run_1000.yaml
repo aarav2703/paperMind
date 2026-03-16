@@ -1,0 +1,94 @@
+project:
+  name: papermind
+  seed: 42
+
+training:
+  mode: reranker
+  output_dir: outputs/training_run_1000
+  num_train_epochs: 1
+  learning_rate: 2.0e-5
+  per_device_train_batch_size: 1
+  per_device_eval_batch_size: 1
+  gradient_accumulation_steps: 8
+  logging_steps: 10
+  fp16: true
+  bf16: false
+
+corpus:
+  processed_path: data/processed/papers_run_1000.jsonl
+
+retrieval:
+  top_k: 10
+  modes:
+    - bm25
+    - dense
+    - graph
+  dense:
+    backend: sentence_transformer_faiss
+    encoder_name: sentence-transformers/all-MiniLM-L6-v2
+    index_path: data/indices/dense_run_1000.index
+    metadata_path: data/indices/dense_run_1000_meta.pkl
+    metric: cosine
+    batch_size: 64
+    device: auto
+    local_files_only: true
+  bm25:
+    index_path: data/indices/bm25_run_1000.pkl
+  graph:
+    graph_path: data/graphs/paper_graph_run_1000.pkl
+    traversal_depth: 2
+    seed_k: 3
+  reranker:
+    enabled: true
+    model_name: cross-encoder/ms-marco-MiniLM-L-6-v2
+    backend: trained_local
+    initial_k: 20
+    model_path: outputs/training_run_1000/reranker_local.pkl
+
+reranker:
+  model_name: cross-encoder/ms-marco-MiniLM-L-6-v2
+  training_backend: local
+  train_path: data/processed/reranker_train_run_1000.jsonl
+  eval_path: data/processed/reranker_eval_run_1000.jsonl
+  data:
+    corpus_path: data/processed/papers_run_1000.jsonl
+    queries_path: eval/queries/reranker_queries_run_1000.jsonl
+    qrels_path: eval/qrels/reranker_qrels_run_1000.jsonl
+    negatives_per_query: 4
+    hard_negative_sources:
+      - bm25
+      - dense
+      - graph
+    bm25_index_path: data/indices/bm25_run_1000.pkl
+
+generation:
+  base_model_name: Qwen/Qwen2.5-1.5B-Instruct
+  train_path: data/processed/grounded_qa_train_run_1000.jsonl
+  eval_path: data/processed/grounded_qa_eval_run_1000.jsonl
+  execution_mode: prepare_only
+  use_lora: true
+  use_qlora: true
+  trust_remote_code: false
+  device_map: auto
+  torch_dtype: float16
+  gradient_checkpointing: true
+  data:
+    corpus_path: data/processed/papers_run_1000.jsonl
+    queries_path: eval/queries/generation_queries_run_1000.jsonl
+    max_context_papers: 3
+    builder_mode: weak_supervision
+    max_examples: 5000
+    max_compare_pairs: 500
+  qlora:
+    quant_type: nf4
+    use_double_quant: true
+    compute_dtype: float16
+  lora:
+    r: 16
+    alpha: 32
+    dropout: 0.1
+    target_modules:
+      - q_proj
+      - v_proj
+      - k_proj
+      - o_proj

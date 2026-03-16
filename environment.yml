@@ -1,0 +1,36 @@
+name: papermind
+channels:
+  - pytorch
+  - conda-forge
+dependencies:
+  - python=3.10
+  - pip
+  - pytorch
+  - peft
+  - accelerate
+  - datasets
+  - evaluate
+  - faiss-cpu
+  - rank-bm25
+  - spacy
+  - scikit-learn
+  - networkx
+  - pandas
+  - numpy
+  - duckdb
+  - pyarrow
+  - pydantic
+  - fastapi
+  - uvicorn
+  - streamlit
+  - python-dotenv
+  - pyyaml
+  - tqdm
+  - jupyter
+  - pytest
+  - pip:
+      - "transformers>=4.46,<5"
+      - "huggingface_hub>=0.26,<1"
+      - "sentence-transformers>=3.2,<4"
+      - feedparser
+      - scispacy

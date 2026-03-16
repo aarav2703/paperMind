@@ -1,0 +1,3 @@
+{"query_id": "gq1", "query": "Summarize evidence on neural document expansion for ad-hoc information retrieval.", "expected_citations": ["2012.14005v1"]}
+{"query_id": "gq2", "query": "Summarize evidence on who wrote this book? a challenge for e-commerce.", "expected_citations": ["1905.01973v1"]}
+{"query_id": "gq3", "query": "Summarize evidence on detection of bangla fake news using mnb and svm classifier.", "expected_citations": ["2005.14627v1"]}

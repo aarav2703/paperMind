@@ -1,0 +1,6 @@
+{
+  "processed_path": "stage_runs\\baseline\\data\\papers_run_1000.jsonl",
+  "raw_path": "stage_runs\\baseline\\data\\arxiv_cs_CL_cs_LG_cs_AI_run_1000.jsonl",
+  "source_type": "local_jsonl",
+  "total_records": 1000
+}

@@ -1,0 +1,26 @@
+project:
+  name: papermind
+  seed: 42
+
+generation:
+  provider: huggingface
+  model_name: Qwen/Qwen2.5-1.5B-Instruct
+  adapter_path: outputs/training_generation_qlora/generation_adapter
+  max_new_tokens: 96
+  temperature: 0.0
+  torch_dtype: float16
+  device_map: auto
+  citation_style: bracketed_ids
+  retrieval_config_path: configs/retrieval.yaml
+  retrieval_mode: graph_hybrid
+  top_k: 2
+
+grounding:
+  require_citations: true
+  max_citations_per_claim: 2
+
+evaluation:
+  inputs_path: eval/queries/generation_queries_smoke.jsonl
+  outputs_path: eval/outputs/generation_predictions_finetuned_hf_smoke.jsonl
+  metrics_csv: eval/outputs/generation_metrics_finetuned_hf_smoke.csv
+  use_llm_judge: false

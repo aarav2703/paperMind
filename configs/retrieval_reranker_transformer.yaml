@@ -1,0 +1,60 @@
+project:
+  name: papermind
+  seed: 42
+
+corpus:
+  source_type: local_jsonl
+  raw_path: data/raw/arxiv_sample.jsonl
+  raw_parquet_path: data/raw/arxiv_metadata.parquet
+  processed_path: data/processed/papers.jsonl
+  chunk_size: 512
+  chunk_overlap: 64
+  arxiv_api:
+    search_query: cat:cs.CL AND all:"retrieval"
+    query_clauses:
+      - cat:cs.CL
+      - all:"retrieval"
+    max_results: 25
+    start: 0
+    page_size: 25
+    sort_by: relevance
+    sort_order: descending
+
+retrieval:
+  top_k: 10
+  modes:
+    - dense
+    - bm25
+    - hybrid
+    - dense_reranked
+    - graph
+    - graph_hybrid
+  dense:
+    backend: tfidf_fallback
+    encoder_name: sentence-transformers/all-MiniLM-L6-v2
+    index_path: data/indices/dense.index
+    metadata_path: data/indices/dense_meta.pkl
+    metric: cosine
+  bm25:
+    index_path: data/indices/bm25.pkl
+  hybrid:
+    alpha: 0.5
+  graph:
+    graph_path: data/graphs/paper_graph.pkl
+    traversal_depth: 2
+    seed_k: 3
+  graph_hybrid:
+    graph_weight: 0.4
+    hybrid_weight: 0.6
+  reranker:
+    enabled: true
+    model_name: cross-encoder/ms-marco-MiniLM-L-6-v2
+    backend: auto
+    initial_k: 20
+    model_path: outputs/training_transformer_reranker/reranker_cross_encoder
+
+evaluation:
+  ks: [5, 10]
+  queries_path: eval/queries/retrieval_queries.jsonl
+  qrels_path: eval/qrels/retrieval_qrels.jsonl
+  output_csv: eval/outputs/retrieval_metrics_transformer_reranker.csv

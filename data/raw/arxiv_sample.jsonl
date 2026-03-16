@@ -1,0 +1,2 @@
+{"paper_id":"paper-1","title":"Graph Neural Networks for Molecular Property Prediction","abstract":"We study graph neural networks for molecular property prediction and compare message passing variants.","authors":["A. Researcher","B. Scientist"],"year":2023,"categories":["cs.LG","q-bio.QM"],"citations":["paper-2"]}
+{"paper_id":"paper-2","title":"Benchmarking Retrieval for Scientific Question Answering","abstract":"We benchmark sparse, dense, and hybrid retrieval strategies for scientific QA.","authors":["C. Author"],"year":2024,"categories":["cs.IR","cs.CL"],"citations":[]}

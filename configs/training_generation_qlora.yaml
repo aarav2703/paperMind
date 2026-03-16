@@ -1,0 +1,45 @@
+project:
+  name: papermind
+  seed: 42
+
+training:
+  mode: generation
+  output_dir: outputs/training_generation_qlora
+  num_train_epochs: 1
+  max_steps: 5
+  learning_rate: 2.0e-5
+  per_device_train_batch_size: 1
+  per_device_eval_batch_size: 1
+  gradient_accumulation_steps: 8
+  logging_steps: 1
+  fp16: true
+  bf16: false
+
+generation:
+  base_model_name: Qwen/Qwen2.5-1.5B-Instruct
+  train_path: data/processed/grounded_qa_train.jsonl
+  eval_path: data/processed/grounded_qa_eval.jsonl
+  execution_mode: train
+  use_lora: true
+  use_qlora: true
+  trust_remote_code: false
+  device_map: auto
+  torch_dtype: float16
+  gradient_checkpointing: true
+  data:
+    corpus_path: data/processed/papers.jsonl
+    queries_path: eval/queries/generation_queries.jsonl
+    max_context_papers: 3
+  qlora:
+    quant_type: nf4
+    use_double_quant: true
+    compute_dtype: float16
+  lora:
+    r: 16
+    alpha: 32
+    dropout: 0.1
+    target_modules:
+      - q_proj
+      - v_proj
+      - k_proj
+      - o_proj

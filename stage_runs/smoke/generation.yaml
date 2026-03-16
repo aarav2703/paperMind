@@ -1,0 +1,24 @@
+project:
+  name: papermind
+  seed: 42
+generation:
+  provider: local
+  model_name: Qwen/Qwen2.5-1.5B-Instruct
+  adapter_path: ''
+  max_new_tokens: 96
+  temperature: 0.0
+  torch_dtype: float16
+  device_map: auto
+  citation_style: bracketed_ids
+  retrieval_config_path: stage_runs\smoke\retrieval.yaml
+  retrieval_mode: hybrid
+  top_k: 2
+  local_files_only: true
+grounding:
+  require_citations: true
+  max_citations_per_claim: 2
+evaluation:
+  inputs_path: stage_runs\smoke\eval\generation_queries_smoke.jsonl
+  outputs_path: stage_runs\smoke\eval\generation_predictions.jsonl
+  metrics_csv: stage_runs\smoke\eval\generation_metrics.csv
+  use_llm_judge: false
