@@ -1,6 +1,8 @@
 # Benchmark Report
 
-This report summarizes the current strongest local retrieval benchmark run for PaperMind.
+This report summarizes PaperMind's staged local retrieval benchmark.
+
+This benchmark derives its query and relevance labels from the arXiv corpus. In the staged baseline, 19 of 29 reranker evaluation query IDs also appear in training pairs. Treat the reranker scores and leaderboard as exploratory. A query-disjoint evaluation is needed to measure generalization.
 
 ## Setup
 
@@ -55,11 +57,9 @@ The benchmark intentionally mixes several query types so the project is not judg
 - `dense` alone is the weakest retriever in this benchmark setup.
 - the current local reranker helps the hybrid pipeline substantially, but it does not rescue dense retrieval enough to justify `dense_reranked` as a headline result.
 
-## Resume-Ready Framing
+## Project Summary
 
-The strongest truthful framing right now is:
-
-Built and benchmarked a scientific literature retrieval system over 1k arXiv papers, comparing sparse, dense, hybrid, graph-based, and reranked retrieval. Designed a multi-family evaluation set with lexical, author, method, concept, and category queries, and improved overall retrieval quality with hybrid reranking while keeping local experiment runtime low enough for rapid iteration.
+Built and benchmarked a scientific literature retrieval system over 1k arXiv papers, comparing sparse, dense, hybrid, graph-based, and reranked retrieval. Designed a multi-family evaluation set with lexical, author, method, concept, and category queries, and ran an exploratory hybrid reranking comparison.
 
 ## Artifact References
 
