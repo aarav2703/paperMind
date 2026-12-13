@@ -38,7 +38,9 @@ Local reranker snapshot:
 - accuracy: `0.9164`
 - average precision: `0.9058`
 
-The main takeaway for me is that BM25 is still a very strong sparse baseline, but a hybrid pipeline with reranking gives the best overall retrieval quality on this benchmark.
+This benchmark derives its query and relevance labels from the arXiv corpus. In the staged baseline, 19 of 29 reranker evaluation query IDs also appear in training pairs. Treat the reranker scores and leaderboard as exploratory. A query-disjoint evaluation is needed to measure generalization.
+
+BM25 is the strongest non-reranked approach in this run at Recall@10.
 
 ## Why I Built It This Way
 
